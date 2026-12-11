@@ -20,7 +20,17 @@ function initializeOracleClient(oracledb) {
   oracleClientInitialized = true;
 }
 
+function assertOracleConfig() {
+  const missing = ['ORACLE_USER', 'ORACLE_PASSWORD', 'ORACLE_CONNECTION_STRING']
+    .filter((name) => !process.env[name]);
+
+  if (missing.length > 0) {
+    throw new Error(`Variáveis ausentes no .env: ${missing.join(', ')}`);
+  }
+}
+
 async function queryAttendances() {
+  assertOracleConfig();
   const oracledb = getOracleDb();
   initializeOracleClient(oracledb);
 
